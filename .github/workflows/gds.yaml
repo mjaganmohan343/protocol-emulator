@@ -2,7 +2,14 @@ name: gds
 
 on:
   push:
+    paths:
+      - 'src/**'
+      - 'info.yaml'
   workflow_dispatch:
+
+concurrency:
+  group: gds-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   gds:
