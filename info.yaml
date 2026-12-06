@@ -18,39 +18,42 @@ project:
   # Don't forget to also update `PROJECT_SOURCES` in test/Makefile.
   source_files:
     - "project.v"
+    - "spi_host.v"
+    - "pio_lane.v"
+    - "fifo_4x8.v"
 
 # The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
 # This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
 pinout:
   # Inputs
-  ui[0]: ""
-  ui[1]: ""
-  ui[2]: ""
-  ui[3]: ""
-  ui[4]: ""
-  ui[5]: ""
-  ui[6]: ""
-  ui[7]: ""
+  ui[0]: "PROG_EN (1=Load Firmware/Config, 0=Run)"
+  ui[1]: "HOST_SCK (SPI Clock for Config & FIFOs)"
+  ui[2]: "HOST_MOSI (SPI Data In for Config & TX FIFOs)"
+  ui[3]: "HOST_CS_N (Active-Low SPI Chip Select)"
+  ui[4]: "EXT_IN0 (Auxiliary Protocol Input 0)"
+  ui[5]: "EXT_IN1 (Auxiliary Protocol Input 1)"
+  ui[6]: "EXT_IN2 (Auxiliary Protocol Input 2)"
+  ui[7]: "EXT_IN3 (Auxiliary Protocol Input 3)"
 
   # Outputs
-  uo[0]: ""
-  uo[1]: ""
-  uo[2]: ""
-  uo[3]: ""
-  uo[4]: ""
-  uo[5]: ""
-  uo[6]: ""
-  uo[7]: ""
+  uo[0]: "HOST_MISO (SPI Data Out for RX FIFOs/Status)"
+  uo[1]: "RX_VALID_0 (Lane 0 RX FIFO Not Empty)"
+  uo[2]: "RX_VALID_1 (Lane 1 RX FIFO Not Empty)"
+  uo[3]: "RX_VALID_2 (Lane 2 RX FIFO Not Empty)"
+  uo[4]: "RX_VALID_3 (Lane 3 RX FIFO Not Empty)"
+  uo[5]: "TX_READY (Selected/Any Lane TX FIFO Ready)"
+  uo[6]: "IRQ_FLAG_0 (Protocol Status/IRQ 0)"
+  uo[7]: "IRQ_FLAG_1 (Protocol Status/IRQ 1)"
 
   # Bidirectional pins
-  uio[0]: ""
-  uio[1]: ""
-  uio[2]: ""
-  uio[3]: ""
-  uio[4]: ""
-  uio[5]: ""
-  uio[6]: ""
-  uio[7]: ""
+  uio[0]: "PROTO_IO0 (Configurable Protocol Pin 0)"
+  uio[1]: "PROTO_IO1 (Configurable Protocol Pin 1)"
+  uio[2]: "PROTO_IO2 (Configurable Protocol Pin 2)"
+  uio[3]: "PROTO_IO3 (Configurable Protocol Pin 3)"
+  uio[4]: "PROTO_IO4 (Configurable Protocol Pin 4)"
+  uio[5]: "PROTO_IO5 (Configurable Protocol Pin 5)"
+  uio[6]: "PROTO_IO6 (Configurable Protocol Pin 6)"
+  uio[7]: "PROTO_IO7 (Configurable Protocol Pin 7)"
 
 # Do not change!
 yaml_version: 6
