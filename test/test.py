@@ -227,6 +227,8 @@ async def test_uart_rx_emulation(dut):
     # Enable Lane 2
     await write_lane_cfg(dut, lane=2, reg_addr=4, val=0x04)
 
+    # Exit programming mode (PROG_EN=0, CS_N=1) so Lane 2 starts running
+    dut.ui_in.value = 0x08
     await ClockCycles(dut.clk, 10)
 
     # Drive 8N1 UART byte 0x3C onto uio_in[5] (40 sys clocks per bit)
@@ -286,6 +288,7 @@ async def test_i2c_master_write_emulation(dut):
         IN PINS, 1          .side 1 [1]
         PUSH                .side 0 [1]
         SET PINDIRS, 1      .side 0 [1]
+        SET PINDIRS, 1      .side 1 [1]
         SET PINDIRS, 0      .side 1 [1]
     """
     prog = assemble(i2c_asm)
